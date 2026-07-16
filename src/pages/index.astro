@@ -1,0 +1,14 @@
+---
+import Footer from "../components/Footer.astro";
+import HomeContent from "../components/HomeContent.astro";
+import SiteNav from "../components/SiteNav.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="OpenProject" description="收集、维护并连接重庆理工大学的开源项目。">
+  <div class="app-shell">
+    <SiteNav />
+    <HomeContent />
+  </div>
+  <Footer />
+</BaseLayout>

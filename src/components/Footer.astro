@@ -1,0 +1,193 @@
+---
+import horizontalLockup from "../assets/brand/horizontal-lockup.svg";
+import { siGithub } from "simple-icons";
+---
+
+<footer class="site-footer--dark">
+  <div class="site-footer--dark__container">
+    <div class="site-footer--dark__top">
+      <img
+        src={horizontalLockup.src}
+        alt="CQUT Open Project"
+        class="site-footer--dark__top-img"
+        loading="lazy"
+        decoding="async"
+        width="277"
+        height="80"
+      />
+      <div class="site-footer--dark__links">
+        <a href="https://github.com/CQUT-OpenProject/.github/issues/2" target="_blank" rel="noopener noreferrer">
+          加入我们 ↗
+        </a>
+      </div>
+    </div>
+    <div class="site-footer--dark__divider"></div>
+    <div class="site-footer--dark__bottom">
+      <p class="site-footer--dark__copyright">
+        © {new Date().getFullYear()} CQUT OpenProject
+      </p>
+      <div class="site-footer--dark__social">
+        <a href="https://github.com/CQUT-OpenProject" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg class="site-footer--dark__icon" viewBox="0 0 24 24" width="18" height="18">
+            <path d={siGithub.path}/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer--dark {
+    background-color: #000 !important;
+    color: #fff !important;
+    padding: 2rem 0 1.5rem;
+    font-family: var(--font-display);
+    border-top: 1px solid #333;
+    margin-top: 2rem;
+  }
+
+  .site-footer--dark__container {
+    width: var(--layout-width, min(100%, 1200px));
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .site-footer--dark__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .site-footer--dark__top-img {
+    height: 2.5rem;
+    width: auto;
+    border-radius: 6px;
+    object-fit: contain;
+  }
+
+  .site-footer--dark__links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .site-footer--dark__links a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: #888 !important;
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .site-footer--dark__links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--motion-standard);
+  }
+
+  .site-footer--dark__links a:hover::after,
+  .site-footer--dark__links a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .site-footer--dark__links a:hover,
+  .site-footer--dark__links a:focus-visible {
+    color: #fff !important;
+  }
+
+  .site-footer--dark__divider {
+    height: 1px;
+    background-color: #222;
+  }
+
+  .site-footer--dark__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .site-footer--dark__copyright {
+    font-size: 0.75rem;
+    color: #888 !important;
+    margin: 0;
+  }
+
+  .site-footer--dark__social {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .site-footer--dark__social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888 !important;
+    transition: color 0.2s ease;
+  }
+
+  .site-footer--dark__social a:hover,
+  .site-footer--dark__social a:focus-visible {
+    color: #fff !important;
+  }
+
+  .site-footer--dark__icon {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    stroke: none;
+  }
+
+  @media (max-width: 900px) {
+    .site-footer--dark {
+      padding: 1.5rem 0 1.25rem;
+    }
+
+    .site-footer--dark__container {
+      gap: 1.25rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .site-footer--dark {
+      padding: 1.25rem 0 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .site-footer--dark__top {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .site-footer--dark__top-img {
+      height: 2rem;
+    }
+
+    .site-footer--dark__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .site-footer--dark__copyright {
+      font-size: 0.7rem;
+    }
+  }
+</style>

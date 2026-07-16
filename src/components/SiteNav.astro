@@ -1,0 +1,38 @@
+---
+import logoColor from "../assets/brand/logo-color.svg";
+import logoMonoLight from "../assets/brand/logo-mono-light.svg";
+---
+
+<header class="site-nav" data-reveal>
+  <a class="site-nav__brand" href="/" aria-label="OpenProject">
+    <picture>
+      <source srcset={logoMonoLight.src} media="(prefers-color-scheme: dark)" />
+      <img src={logoColor.src} alt="OpenProject" class="site-nav__brand-img" height="42" width="168" />
+    </picture>
+  </a>
+  <div class="site-nav__links">
+    <a class="site-nav__text-link" href="http://cqut-openproject.github.io/.github/" target="_blank" rel="noopener noreferrer">
+      视觉语言
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-nav__text-link {
+    min-height: auto;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    opacity: 0.7;
+    transition: opacity 0.2s ease, color 0.2s ease;
+  }
+
+  .site-nav__text-link:hover {
+    color: var(--text-main);
+    opacity: 1;
+    background: transparent;
+  }
+</style>
