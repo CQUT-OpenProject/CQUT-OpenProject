@@ -1,11 +1,17 @@
 # Dependencies
 node_modules/
+.pnpm-store/
 
 # Build artifacts
 dist/
 .astro/
 .vite/
 *.tsbuildinfo
+apps/*/dist/
+apps/*/.astro/
+apps/*/.vitepress/cache/
+apps/*/.vitepress/dist/
+apps/docs/public/downloads/
 
 # Environment files
 .env
@@ -19,6 +25,10 @@ pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Test artifacts
+test-results/
+playwright-report/
+coverage/
 
 # System and editor files
 .DS_Store

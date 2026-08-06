@@ -1,0 +1,126 @@
+/**
+ * VitePress Theme Customization for CQUT-OpenProject Design System
+ */
+
+:root {
+  /* Brand Color Tokens */
+  --vp-c-brand-1: #0068b7;
+  --vp-c-brand-2: #00589c;
+  --vp-c-brand-3: #004882;
+  --vp-c-brand-soft: rgba(0, 104, 183, 0.14);
+
+  /* Gold Accent */
+  --cqut-color-gold: #ddba8f;
+
+  /* Typography */
+  --vp-font-family-base:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC",
+    "Microsoft YaHei", sans-serif;
+  --vp-font-family-mono: SFMono-Regular, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+
+  /* Brand Button - Light Mode */
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: #0068b7;
+  --vp-button-brand-hover-bg: #00589c;
+  --vp-button-brand-active-bg: #004882;
+
+  /* Alt Button - Light Mode */
+  --vp-button-alt-text: #0b1f33;
+  --vp-button-alt-bg: #edf2f6;
+  --vp-button-alt-hover-bg: #d7e2ea;
+
+  /* Custom Layout & Hero Colors */
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(135deg, #0068b7 0%, #003966 100%);
+
+  /* Hero Image Glow Effect */
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #0068b7 50%, #ddba8f 50%);
+  --vp-home-hero-image-filter: blur(44px);
+}
+
+.dark {
+  /* Brand Color Tokens - Dark Mode */
+  --vp-c-brand-1: #9fc1f9;
+  --vp-c-brand-2: #b8dceb;
+  --vp-c-brand-3: #d9e8f4;
+  --vp-c-brand-soft: rgba(159, 193, 249, 0.16);
+
+  /* Brand Button - Dark Mode */
+  --vp-button-brand-text: #0b1f33;
+  --vp-button-brand-bg: #9fc1f9;
+  --vp-button-brand-hover-bg: #b8dceb;
+  --vp-button-brand-active-bg: #d9e8f4;
+
+  /* Alt Button - Dark Mode */
+  --vp-button-alt-text: #f7fafc;
+  --vp-button-alt-bg: #1b2e3e;
+  --vp-button-alt-hover-bg: #283d50;
+
+  /* Custom Hero Gradient Dark Mode */
+  --vp-home-hero-name-background: linear-gradient(135deg, #9fc1f9 0%, #ddba8f 100%);
+
+  /* Hero Image Glow Effect - Dark Mode */
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #0068b7 50%, #ddba8f 50%);
+  --vp-home-hero-image-filter: blur(56px);
+}
+
+/* Hero Image 3D Perspective & Float Effect */
+.VPHero .image-container {
+  perspective: 1000px;
+}
+
+.VPHero .image-src {
+  transform: translate(-50%, -50%) perspective(1000px) rotateX(10deg) rotateY(-14deg) rotateZ(3deg);
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.5s ease;
+  filter: drop-shadow(12px 20px 32px rgba(0, 104, 183, 0.22))
+    drop-shadow(4px 8px 16px rgba(11, 31, 51, 0.12));
+}
+
+.dark .VPHero .image-src {
+  filter: drop-shadow(14px 24px 40px rgba(0, 0, 0, 0.6));
+}
+
+.VPHero .image-container:hover .image-src {
+  transform: translate(-50%, calc(-50% - 8px)) perspective(1000px) rotateX(4deg) rotateY(-6deg)
+    rotateZ(1deg) scale(1.03);
+  filter: drop-shadow(16px 28px 44px rgba(0, 104, 183, 0.28))
+    drop-shadow(6px 12px 20px rgba(11, 31, 51, 0.16));
+}
+
+.dark .VPHero .image-container:hover .image-src {
+  filter: drop-shadow(18px 32px 48px rgba(0, 0, 0, 0.7));
+}
+
+/* Ensure high contrast button text font weight */
+.VPButton.brand {
+  font-weight: 600 !important;
+}
+
+/* Custom Components Utility Styles */
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.brand-grid > * {
+  margin-top: 0 !important;
+}
+
+.rule-list li + li {
+  margin-top: 0.5rem;
+}
+
+/* Team Page */
+.VPTeamMembers.medium ul.container {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+@media (max-width: 767px) {
+  .VPTeamMembers.medium ul.container {
+    grid-template-columns: 1fr !important;
+  }
+}

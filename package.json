@@ -1,25 +1,27 @@
 {
+  "name": "cqut-openproject",
+  "version": "0.2.0",
+  "private": true,
+  "description": "重庆理工大学开源计划组织站与品牌设计规范",
   "type": "module",
   "scripts": {
     "prepare": "vp config",
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
+    "dev": "pnpm assets:build && pnpm --filter @cqut-openproject/docs dev",
+    "build": "pnpm assets:build && pnpm --filter @cqut-openproject/docs build",
+    "preview": "pnpm --filter @cqut-openproject/docs preview",
+    "assets:build": "node scripts/build-assets.mjs",
     "check": "vp check",
-    "check:astro": "astro check",
-    "check:site": "vp check && astro check",
-    "test": "vp test"
-  },
-  "dependencies": {
-    "simple-icons": "^16.16.0",
-    "zod": "^4.3.6"
+    "test": "pnpm assets:build && vp test",
+    "verify": "pnpm check && pnpm test && pnpm build"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.8",
-    "astro": "^6.1.6",
-    "sharp": "^0.34.5",
-    "typescript": "^5.9.3",
+    "@types/node": "24.10.1",
+    "sharp": "0.35.3",
+    "typescript": "5.9.3",
     "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": ">=24.0.0"
   },
   "packageManager": "pnpm@10.33.0"
 }

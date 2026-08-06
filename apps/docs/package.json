@@ -1,0 +1,15 @@
+{
+  "name": "@cqut-openproject/docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev --port 4322",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "dependencies": {
+    "vitepress": "2.0.0-alpha.19",
+    "vue": "^3.5.13"
+  }
+}
