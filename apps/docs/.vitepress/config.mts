@@ -200,7 +200,7 @@ export default defineConfig({
     ],
     socialLinks: [{ icon: "github", link: "https://github.com/CQUT-OpenProject/home" }],
     footer: {
-      message: "基于 CC BY 4.0 许可协议共享",
+      message: "基于 CC BY-NC 4.0 许可协议共享",
       copyright: "Copyright © 2026 CQUT-OpenProject",
     },
     docFooter: {
